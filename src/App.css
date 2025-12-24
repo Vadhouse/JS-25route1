@@ -80,3 +80,54 @@
   border-top: 1px solid rgba(16, 24, 40, 0.04);
   margin-top: 36px;
 }
+
+/* Button-like link */
+.btn-link {
+  display: inline-block;
+  background: #2563eb;
+  color: #fff !important;
+  padding: 10px 16px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.btn-link:hover {
+  opacity: 0.95;
+}
+
+/* Small action link for edit */
+.action-link {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(37, 99, 235, 0.08);
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  outline: none;
+}
+
+.action-link:hover {
+  background: rgba(37, 99, 235, 0.14);
+}
+
+.action-link:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+  border-radius: 8px;
+}
+
+.action-link[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* support aria-disabled on Links */
+.action-link[aria-disabled='true'] {
+  opacity: 0.6;
+  pointer-events: none;
+  cursor: not-allowed;
+}

@@ -6,3 +6,13 @@ export const getTodosList = async () => {
   const todos = await axios.get('todos');
   return todos.data;
 };
+
+export const getTodoById = async (id) => {
+  const res = await axios.get(`todos/${id}`);
+  return res.data;
+};
+
+export const updateTodo = async (id, payload) => {
+  const res = await axios.put(`todos/${id}`, payload);
+  return res.data;
+};

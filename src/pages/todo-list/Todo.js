@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { getTodosList } from '../../api/api';
 import Loader from '../../components/Loader/Loader';
-import { useLocation } from 'react-router-dom';
+import { useLocation, Link } from 'react-router-dom';
 
 const Todo = () => {
   const location = useLocation();
@@ -67,8 +67,27 @@ const Todo = () => {
           <ul style={styles.list}>
             {data?.map((todo) => (
               <li key={todo.id} style={styles.item}>
-                <div style={styles.itemTitle}>{todo.title}</div>
-                <div style={styles.itemDesc}>{todo.description}</div>
+                <div
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                  }}
+                >
+                  <div>
+                    <div style={styles.itemTitle}>{todo.title}</div>
+                    <div style={styles.itemDesc}>{todo.description}</div>
+                  </div>
+                  <div style={{ marginLeft: '12px' }}>
+                    <Link
+                      to={`/todo-list/${todo.id}`}
+                      target='_blank'
+                      className='action-link'
+                    >
+                      Редагувати
+                    </Link>
+                  </div>
+                </div>
               </li>
             ))}
           </ul>

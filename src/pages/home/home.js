@@ -1,8 +1,6 @@
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 
 const Home = () => {
-  const navigate = useNavigate();
-
   const styles = {
     wrapper: {
       display: 'flex',
@@ -55,13 +53,9 @@ const Home = () => {
           вебдодатків. Бажаю цікавого перегляду!
         </p>
         <div style={{ textAlign: 'center' }}>
-          <button
-            type='button'
-            style={styles.button}
-            onClick={() => navigate('/todo-list')}
-          >
+          <Link to='/todo-list' style={styles.button} className='btn-link'>
             Розпочати
-          </button>
+          </Link>
         </div>
       </div>
     </div>
